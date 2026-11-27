@@ -18,8 +18,10 @@ component_herdr_update() {
 component_herdr_check() {
     __doctor_check --warn --hint "brew install herdr (packages/bundle) or remove the herdr config" \
         "herdr is installed" __command_exists herdr
-    __doctor_check --warn --hint "run: ${SCRIPT_NAME} update --only herdr" \
-        "herdr config is stowed" __path_is_stowed .config/herdr
+    # herdr writes runtime files beside its config, so stow links the files
+    # inside a real ~/.config/herdr (see STOW_SHARED_DIRECTORIES in stow.sh).
+    __doctor_check --warn --hint "run: ${SCRIPT_NAME} stow" \
+        "herdr config is stowed" __path_is_stowed .config/herdr/config.toml
 }
 
 # Install/update every plugin in plugins.txt, then reload the server config.

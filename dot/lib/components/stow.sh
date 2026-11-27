@@ -5,7 +5,7 @@ __define_component stow all required "Stow dotfiles"
 # in ~ so stow links the entries inside them; on a fresh machine stow would
 # otherwise link the whole directory (~/.config -> repo) and every app's config
 # would land in this repo.
-STOW_SHARED_DIRECTORIES=(.config .local .local/bin .agents .agents/skills .pi .pi/agent)
+STOW_SHARED_DIRECTORIES=(.config .config/herdr .local .local/bin .agents .agents/skills .pi .pi/agent)
 
 component_stow_install() {
     __stow_dotfiles
