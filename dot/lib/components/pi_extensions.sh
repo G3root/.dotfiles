@@ -53,11 +53,13 @@ __install_pi_extension_deps() {
     __print_info "Installing pi extension dependencies..."
     # The lockfile pins github dependencies (mpl) as git+ssh. They are public, so
     # fetch over https: a new machine has no GitHub SSH key yet during `dot init`.
+    # npm 12 refuses git dependencies unless allow-git says otherwise (npm 11 has
+    # no such gate), so pass it explicitly instead of relying on the npm version.
     if (cd "$PI_EXTENSIONS_WORKSPACE" &&
         GIT_CONFIG_COUNT=2 \
         GIT_CONFIG_KEY_0="url.https://github.com/.insteadOf" GIT_CONFIG_VALUE_0="ssh://git@github.com/" \
         GIT_CONFIG_KEY_1="url.https://github.com/.insteadOf" GIT_CONFIG_VALUE_1="git@github.com:" \
-        npm ci --no-audit --no-fund </dev/null); then
+        npm ci --allow-git=all --no-audit --no-fund </dev/null); then
         printf '%s\n' "$lock_cksum" > "$PI_EXTENSIONS_STAMP"
         __print_success "pi extension dependencies installed"
     else
