@@ -36,6 +36,7 @@ brew "mole"
 brew "neovim"
 # twitch-lua (Rex chat panes): macOS openssl is LibreSSL and cannot verify hostnames
 brew "openssl@3"
+brew "plannotator-tui"   # fork-only: annof/plannotator TUI
 brew "python@3.14"
 brew "ripgrep"
 brew "rust"
