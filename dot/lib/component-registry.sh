@@ -14,7 +14,6 @@ DOT_COMPONENT_ORDER=(
     stow            # symlink home/ into ~
     bun
     rex
-    herdr          # fork-only: plugins + server config for the pane manager
     scroll_reverser
     vite_plus       # also Node.js runtimes and npm
     pi

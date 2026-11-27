@@ -33,20 +33,12 @@ are doing it, keep it short):
 
 Fork `G3root/.dotfiles`, upstream `dmmulroy/.dotfiles` (`git fetch upstream &&
 merge upstream/main`). Upstream pivots fast (it dropped herdr, Ghostty, and
-opencode when it moved to Rex); take upstream's changes, then keep this list:
+opencode when it moved to Rex); take upstream's changes, then keep only:
 
-- **herdr** — formula in `packages/bundle`, config in `home/.config/herdr/`,
-  `dot/lib/components/herdr.sh` (plugins + server reload), skill
-  `home/.agents/skills/herdr/`, pi extensions `herdr-agent-state.ts` and
-  `herdr-codemode/`. herdr is the pane manager here, Rex is the terminal.
 - **Ghostty** — `cask "font-geist-mono"` + `cask "ghostty"` in
   `packages/bundle`, `home/.config/ghostty/config` (Rex's app settings were
   ported from it).
-- **opencode + plannotator-tui** — `home/.config/opencode/`,
-  `home/.config/plannotator-tui/`, `tap "plannotator/tap"`, skills
-  `plannotator-tui/`.
-- **Work** — `cloudflare-deployment-allowlist.ts` pi extension,
-  `home/.config/git/work_config`, `packages/bundle.work`.
+- **Work** — `home/.config/git/work_config`, `packages/bundle.work`.
 - **Identity** — `GITHUB_EMAIL` in `dot/lib/components/ssh_key.sh`, `[user]`
   in `home/.config/git/config` (signs with `~/.ssh/id_ed25519.pub`).
 
@@ -59,10 +51,7 @@ opencode when it moved to Rex); take upstream's changes, then keep this list:
 │   ├── fish/           # Shell (AGENTS.md)
 │   ├── nvim/           # Editor (AGENTS.md)
 │   ├── rex/            # Rex multiplexer (init.lua -> dmmulroy/)
-│   ├── herdr/          # herdr workspace/tab/pane manager (fork-only; upstream dropped it)
 │   ├── ghostty/        # Ghostty terminal (fork-only; upstream dropped it)
-│   ├── opencode/       # opencode config + plannotator commands (fork-only)
-│   ├── plannotator-tui/# plannotator TUI config (fork-only)
 │   ├── git/            # Conditional work config
 │   ├── starship.toml   # Prompt (custom.scm, 2s timeout for Vite+)
 │   └── ripgrep/        # rg config
@@ -92,8 +81,7 @@ opencode when it moved to Rex); take upstream's changes, then keep this list:
 | Rex config | `home/.config/rex/dmmulroy/` (`init.lua` bootstraps; keys in `keymaps.lua`; then `rex config check && rex config reload`) |
 | Rex config Lua rocks (twitch-lua) | `REX_LUA_ROCKS` in `dot/lib/components/rex.sh` (`__install_rex_lua_rocks`, run by init/update): `luarocks --lua-version 5.1 --tree ~/.local/share/rex/rocks`; the config reads that tree (`twitch_chat/shared.lua`) |
 | Rex app settings (font, Option key, tabs) | `home/.config/rex/macos-defaults.conf` (`dot update` writes defaults; relaunch Rex) |
-| Vim/mux pane navigation | `home/.config/nvim/lua/plugins/smart-splits.lua` (Rex + herdr backends) |
-| herdr config | `home/.config/herdr/config.toml`; plugins in `plugins.txt` (fork-only component `dot/lib/components/herdr.sh`) |
+| Vim/mux pane navigation | `home/.config/nvim/lua/plugins/smart-splits.lua` (Rex backend) |
 | Ghostty config | `home/.config/ghostty/config` (fork-only; Rex took over as the terminal) |
 | Starship prompt | `home/.config/starship.toml` |
 | Agent skill | `home/.agents/skills/<name>/SKILL.md` |
