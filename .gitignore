@@ -3,7 +3,32 @@ lazy-lock.json
 home/.config/fish/fish_variables
 home/.config/fish/conf.d/secrets.fish
 home/.config/fish/conf.d/vault-funcs.fish
-home/.config/opencode/amp_stuff/
+# Machine-installed, not portable: OrbStack's absolute symlinks, Fisher bootstrapped on apt
+home/.config/fish/completions/docker.fish
+home/.config/fish/completions/kubectl.fish
+home/.config/fish/completions/orbctl.fish
+home/.config/fish/functions/fisher.fish
+# jhillyerd/plugin-git: installed by Fisher from fish_plugins (`fisher update`), not committed.
+home/.config/fish/conf.d/git.fish
+home/.config/fish/functions/__git.branch_has_wip.fish
+home/.config/fish/functions/__git.current_branch.fish
+home/.config/fish/functions/__git.default_branch.fish
+home/.config/fish/functions/__git.delete_branches.fish
+home/.config/fish/functions/__git.destroy.fish
+home/.config/fish/functions/__git.develop_branch.fish
+home/.config/fish/functions/__git.init.fish
+home/.config/fish/functions/gbage.fish
+home/.config/fish/functions/gbda.fish
+home/.config/fish/functions/gdv.fish
+home/.config/fish/functions/gignored.fish
+home/.config/fish/functions/glp.fish
+home/.config/fish/functions/grel.fish
+home/.config/fish/functions/grename.fish
+home/.config/fish/functions/grt.fish
+home/.config/fish/functions/gtest.fish
+home/.config/fish/functions/gtl.fish
+home/.config/fish/functions/gunwip.fish
+home/.config/fish/functions/gwip.fish
 .envrc
 backups/
 packages/failed_packages_*.txt
@@ -12,7 +37,6 @@ tmp/
 home/.agents/skills/ui/
 home/.agents/skills/account-id-tags/
 
-
 # Python
 __pycache__/
 *.pyc
@@ -20,16 +44,16 @@ __pycache__/
 # jj
 .jj
 
-# opencode
-home/.config/opencode/node_modules/
-home/.config/opencode/plugins/git-ai.ts
-.opencode/plans/
-
 # Plannotator runtime/state (keep config tracked)
 home/.plannotator/*
 !home/.plannotator/config.json
 
-# Herdr runtime/state (installed plugin sources are tracked in plugins.txt)
+# opencode (fork-only): runtime package tree + generated plugin
+home/.config/opencode/node_modules/
+home/.config/opencode/plugins/git-ai.ts
+.opencode/plans/
+
+# herdr (fork-only): runtime/state; installed plugin sources are tracked in plugins.txt
 home/.config/herdr/*.log
 home/.config/herdr/session-history.json
 home/.config/herdr/session.json
@@ -59,7 +83,6 @@ home/.local/share/pi/mcp-auth.json
 
 # pi extensions node_modules
 home/.pi/agent/extensions/**/node_modules/
-
 
 !home/.pi/agent/tsconfig.json
 !home/.pi/agent/package.json
